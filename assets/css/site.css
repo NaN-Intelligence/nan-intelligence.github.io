@@ -4,12 +4,12 @@
 @font-face{font-family:"Inter";src:url("../fonts/site/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
-  --ink:#0a2540;
-  --text:#33475b;
-  --muted:#5b6b7b;
-  --line:#dde3e8;
-  --pale:#f4f6f8;
-  --accent:#1557d6;
+  --ink:#17363d;
+  --text:#3a4c51;
+  --muted:#5a6b70;
+  --line:#dce3e4;
+  --pale:#f3f6f6;
+  --accent:#13697a;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --gutter:max(24px,calc((100vw - 1200px) / 2));
@@ -75,7 +75,7 @@ main{flex:1 0 auto}
 .items>div:last-child{border-bottom:1px solid var(--line)}
 .items dt{color:var(--ink);font:400 23px/1.3 var(--serif)}
 .items dd{margin:8px 0 0;max-width:38em}
-.section.pale .items>div{border-color:#cfd7de}
+.section.pale .items>div{border-color:#ccd6d8}
 
 /* Inner pages */
 .page-head{padding:clamp(56px,7vw,104px) var(--gutter) clamp(48px,6vw,80px)}
@@ -113,13 +113,13 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .prose code{padding:.12em .35em;background:var(--pale);color:var(--ink);font-size:.86em}
 .prose pre{margin:0;padding:24px;overflow-x:auto;background:var(--pale);color:var(--ink);font-size:14px;line-height:1.65}
 .prose pre code{padding:0;background:none;font-size:inherit}
-.highlight .c,.highlight .c1,.highlight .cm,.highlight .sd{color:#5b6b7b}
-.highlight .k,.highlight .kn,.highlight .kc,.highlight .ow,.highlight .nn{color:#1557d6}
-.highlight .s,.highlight .s1,.highlight .s2,.highlight .sh,.highlight .si,.highlight .sa{color:#1c6b57}
-.highlight .m,.highlight .mi,.highlight .mf{color:#9a4b12}
+.highlight .c,.highlight .c1,.highlight .cm,.highlight .sd{color:#5a6b70}
+.highlight .k,.highlight .kn,.highlight .kc,.highlight .ow,.highlight .nn{color:#13697a}
+.highlight .s,.highlight .s1,.highlight .s2,.highlight .sh,.highlight .si,.highlight .sa{color:#80500f}
+.highlight .m,.highlight .mi,.highlight .mf{color:#8f3a4e}
 
 /* Footer */
-.site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 80px;padding:64px var(--gutter);background:var(--ink);color:#c3cfda;font-size:15px}
+.site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 80px;padding:64px var(--gutter);background:var(--ink);color:#c2d0d3;font-size:15px}
 .site-footer .wordmark{display:inline-block;color:#fff;padding-top:0}
 .site-footer p{margin:8px 0 0}
 .site-footer ul{display:flex;flex-wrap:wrap;gap:0 32px;margin:0;padding:0;list-style:none}
