@@ -62,7 +62,7 @@ menu_settings:
       #- title: List Example
       #  url: /blog-list-example
       #  icon: ni-bullet-list-67 text-default
-    - title: "About us"
+    - title: "About"
       url: "/about"
     #- title: "Contact"
     #  url: "/contact"
@@ -91,9 +91,6 @@ social_settings:
   linkedin_url: "https://www.linkedin.com/company/nan-intelligence/"
 
 authors:
-  aladdin:
-    name: Aladdin Persson
-    picture: /assets/img/faces/aladdin.jpg
   sanna:
     name: Sanna Persson
     picture: /assets/img/faces/sanna.jpg
