@@ -28,7 +28,7 @@
   {{ settings.advanced_settings.header_js }}
 </head>
 
-<body>
+<body{% if page.url contains "/articles/" %} class="articles"{% endif %}>
   <a class="skip" href="#main">Skip to main content</a>
   {% include header.html %}
 
