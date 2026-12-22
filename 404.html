@@ -1,18 +1,12 @@
 ---
 layout: default
-description: Sorry – the page your looking for doesn't exist.
+title: Page not found
+description: Sorry, the page you're looking for doesn't exist.
 permalink: /404.html
 ---
 
-<div class="page-header error-page fullWidth">
-    <div class="page-header-image" style="background-image: url('{{ '/assets/img/ill/404.svg' | relative_url }}')"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 text-center">
-          <h1 class="title">404</h1>
-          <p class="lead">Page not found :(</p>
-          <h4 class="description text-default">Ooooups! Looks like you got lost.</h4>
-        </div>
-      </div>
-    </div>
-  </div>
+<header class="page-head">
+  <h1>Page not found</h1>
+  <p class="lead">The page you're looking for doesn't exist or has moved.</p>
+  <a class="more" href="{{ "/" | relative_url }}">Go to the home page</a>
+</header>

@@ -1,61 +1,19 @@
 ---
 layout: default
-type: blogListing
 title: Articles
-subtitle: The latest stories by NaNEye
-description:
+description: Articles on AI and data science from NaN Intelligence.
 ---
 
-{% if site.data.settings.blog_settings.theme == "narrow" %}
-<div class="page-header page-header-small bg-secondary fullWidth ">
-    <div class="container contentWrapper">
-        <div class="row">
-            <div class="col-lg-10 mx-auto text-center pt-4">
-                <h2 class="display-2">{{ page.title }}</h2>
-                <h2 class="lead pl-5 pr-5 pb-3 text-center">{{page.subtitle}}</h2>
-            </div>
-        </div>
-    </div>
-</div>
+<header class="page-head">
+  <h1>Articles</h1>
+</header>
 
-<section class="blog main-raised">
-    {% include blogs.html %}
+<section class="section">
+  {% include post-list.html posts=paginator.posts limit=site.paginate heading="h2" %}
+  {% if paginator.total_pages > 1 %}
+  <nav class="pager" aria-label="Pages">
+    <span>{% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">Newer articles</a>{% endif %}</span>
+    <span>{% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">Older articles</a>{% endif %}</span>
+  </nav>
+  {% endif %}
 </section>
-
-{% endif %}
-
-{% if site.data.settings.blog_settings.theme == "basic" %}
-<div class="page-header page-header-small bg-secondary fullWidth ">
-    <div class="container contentWrapper">
-        <div class="row">
-            <div class="col-lg-10 mx-auto text-center pt-4">
-                <h2 class="display-2">{{ page.title }}</h2>
-                <h2 class="lead pl-5 pr-5 pb-3 text-center">{{page.subtitle}}</h2>
-            </div>
-        </div>
-    </div>
-</div>
-
-<section class="blog mt-5">
-    {% include blogs.html %}
-</section>
-
-{% endif %}
-
-{% if site.data.settings.blog_settings.theme == "grid" %}
-<div class="page-header page-header-small bg-secondary fullWidth ">
-    <div class="container contentWrapper">
-        <div class="row">
-            <div class="col-lg-10 mx-auto text-center pt-4">
-                <h2 class="display-2">{{ page.title }}</h2>
-                <h2 class="lead pl-5 pr-5 pb-3 text-center">{{page.subtitle}}</h2>
-            </div>
-        </div>
-    </div>
-</div>
-
-<section class="blog">
-    {% include blogs.html %}
-</section>
-
-{% endif %}

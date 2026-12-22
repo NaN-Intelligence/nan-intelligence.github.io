@@ -1,87 +1,20 @@
-{% if page.url != "/" and page.featured_image and site.data.settings.header_settings.allow_transparent == "yes" %}
-<nav id="navbar-main" class="navbar navbar-main navbar-expand-lg navbar-transparent headroom"
-  style="margin-top: 0; padding-top: 0;">
-  {% elsif site.data.settings.header_settings.theme == "blue" %}
-  <nav id="navbar-main" class="navbar navbar-main navbar-expand-lg bg-primary navbar-dark headroom"
-    style="margin-top: 0; padding-top: 0;">
-    {% elsif site.data.settings.header_settings.theme == "dark" %}
-    <nav id="navbar-main" class="navbar navbar-main navbar-expand-lg bg-default navbar-dark headroom"
-      style="margin-top: 0; padding-top: 0;">
-      {% else %}
-      <nav id="navbar-main" class="navbar navbar-main navbar-expand-lg bg-white headroom"
-        style="margin-top: 0; padding-top: 0;">
-        {% endif %}
-
-        <div class="container">
-          {% if site.data.settings.header_settings.logo_image %}
-          <a href="{{ site.baseurl }}/" class="navbar-brand mr-lg-5" style="padding: 10px;">
-            <img src="{{ site.data.settings.header_settings.logo_image | relative_url }}" style="padding: 0;">
-            <span class="ml-2 display-4"
-              style="padding-top: 2px; display: inline-block; vertical-align: middle; text-transform: none;">NanEye</span>
-          </a>
-          {% else %}
-          <a href="{{ site.baseurl }}/" class="navbar-brand mr-lg-5">
-            {{site.data.settings.basic_settings.site_title}}
-          </a>
-          {% endif %}
-
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar_global"
-            aria-controls="navbar_global" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="navbar-collapse collapse" id="navbar_global">
-            <div class="navbar-collapse-header">
-              <div class="row">
-                <div class="col-6 collapse-brand">
-                  {% if site.data.settings.header_settings.mobile_logo_image %}
-                  <a href="{{ site.baseurl }}/">
-                    <img src="{{ site.data.settings.header_settings.mobile_logo_image | relative_url }}">
-                  </a>
-                  {% elsif site.data.settings.header_settings.logo_image %}
-                  <a href="{{ site.baseurl }}/">
-                    <img src="{{ site.data.settings.header_settings.logo_image | relative_url }}">
-                  </a>
-                  {% else %}
-                  <a class="navbar-brand" href="{{ site.baseurl }}/">
-                    {{ site.data.settings.basic_settings.site_title }}
-                  </a>
-                  {% endif %}
-                </div>
-                <div class="col-6 collapse-close">
-                  <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar_global"
-                    aria-controls="navbar_global" aria-expanded="false" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                  </button>
-                </div>
-              </div>
-            </div>
-            <ul class="navbar-nav navbar-nav-hover align-items-lg-center ml-lg-auto">
-              {% for item in site.data.settings.menu_settings.menu_items %}
-              {% if item.submenu_items %}
-              <li class="nav-item dropdown">
-                <a href="javascript:;" class="nav-link" data-toggle="dropdown" role="button">
-                  <span class="nav-link-inner--text">{{ item.title }}</span>
-                </a>
-                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                  {% for subitem in item.submenu_items %}
-                  <a class="dropdown-item" href="{{ subitem.url | relative_url}}">
-                    <i class="ni {{ subitem.icon }}"></i>
-                    {{subitem.title}}
-                  </a>
-                  {% endfor %}
-                </div>
-              </li>
-              {% else %}
-              <li class="nav-item">
-                <a href="{{ item.url | relative_url }}" class="nav-link">
-                  <span class="nav-link-inner--text">{{ item.title }}</span>
-                </a>
-              </li>
-              {% endif %}
-              {% endfor %}
-
-            </ul>
-          </div>
-        </div>
-      </nav>
+<header class="site-header">
+  <a class="wordmark" href="{{ "/" | relative_url }}">{{ site.data.settings.basic_settings.site_title }}</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    {% for item in site.data.settings.menu_settings.menu_items %}
+    <a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="{% if page.collection == "posts" %}true{% else %}page{% endif %}"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<script>
+  (function () {
+    var button = document.querySelector(".nav-toggle");
+    var nav = document.getElementById("site-nav");
+    button.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      button.setAttribute("aria-expanded", open);
+      button.textContent = open ? "Close" : "Menu";
+    });
+  })();
+</script>
