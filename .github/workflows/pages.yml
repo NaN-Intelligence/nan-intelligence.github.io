@@ -1,0 +1,57 @@
+name: Build and deploy site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Every Tuesday at 07:17 UTC. Any review whose date has passed goes live.
+    # Off the hour on purpose: GitHub delays scheduled runs most at :00.
+    - cron: "17 7 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      # Reviews dated in the future are left out until a later build.
+      - name: Build
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          JEKYLL_ENV: production
+
+      # Catches mistakes in queued reviews before their publish date.
+      - name: Check that queued reviews build too
+        run: bundle exec jekyll build --strict_front_matter --future --destination "$RUNNER_TEMP/with-queued"
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
