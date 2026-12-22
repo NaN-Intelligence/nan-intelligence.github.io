@@ -1,0 +1,12 @@
+{% comment %} Usage: include post-list.html posts=<list> limit=<number> heading="h2" or "h3" {% endcomment %}
+<ul class="posts">
+  {% for post in include.posts limit: include.limit %}
+  <li>
+    <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %B %Y" }}</time>
+    <div>
+      <{{ include.heading }}><a href="{{ post.url | relative_url }}">{{ post.title }}</a></{{ include.heading }}>
+      <p>{{ post.description }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
