@@ -130,7 +130,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (max-width:800px){
   body{font-size:16px}
   .site-header{min-height:72px}
-  .js .nav-toggle{display:block}
+  .js .nav-toggle{display:block;min-height:72px}
   .js .site-nav{display:none}
   .site-nav{flex-basis:100%;flex-direction:column;gap:0;padding-bottom:16px}
   .js .site-nav.open{display:flex}
